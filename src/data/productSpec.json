@@ -1,0 +1,255 @@
+{
+  "product_spec": {
+    "target_user": "SME owners and marketing representatives (1-50 employees) who lack dedicated marketing teams but need consistent, professional social media presence to compete with larger brands.",
+    "core_value_proposition": "Transform any SME into a social media powerhouse with AI that creates platform-optimized content in minutes, not hours - eliminating the need for expensive agencies or full-time marketers.",
+    "mvp_features": [
+      {
+        "priority": 1,
+        "feature": "Brand Voice Onboarding",
+        "description": "Capture brand personality, target audience, and visual preferences through guided questionnaire"
+      },
+      {
+        "priority": 2,
+        "feature": "AI Caption Generator",
+        "description": "Generate platform-specific captions (Instagram, TikTok, LinkedIn, Facebook) with brand voice consistency"
+      },
+      {
+        "priority": 3,
+        "feature": "Smart Hashtag & SEO Optimization",
+        "description": "Suggest trending, relevant hashtags and SEO-optimized copy based on campaign goals"
+      },
+      {
+        "priority": 4,
+        "feature": "Visual Content Prompts",
+        "description": "Generate detailed prompts for image/video creation tools (Midjourney, DALL-E, Canva)"
+      },
+      {
+        "priority": 5,
+        "feature": "A/B Testing Variants",
+        "description": "Create multiple content variations with engagement prediction scores for testing"
+      }
+    ],
+    "success_metric": "70% of SME users generate and publish at least 10 pieces of content within their first week, with average engagement rates 25% higher than their previous manual posts."
+  },
+  "onboarding_fields": [
+    {
+      "label": "Business Name",
+      "description": "Your company or brand name as it appears on social media"
+    },
+    {
+      "label": "Industry",
+      "description": "Select your primary business category (e.g., Food & Beverage, Tech, Retail)"
+    },
+    {
+      "label": "Brand Voice",
+      "description": "Choose your communication style: Professional, Casual, Playful, Authoritative, or Friendly"
+    },
+    {
+      "label": "Target Audience",
+      "description": "Describe your ideal customers (age, interests, demographics, pain points)"
+    },
+    {
+      "label": "Campaign Goals",
+      "description": "Primary objectives: Brand Awareness, Lead Generation, Sales, Community Building, or Thought Leadership"
+    },
+    {
+      "label": "Brand Assets",
+      "description": "Upload logos, product images, brand colors, and existing content examples"
+    },
+    {
+      "label": "Platform Preferences",
+      "description": "Select your active social media platforms and posting frequency preferences"
+    },
+    {
+      "label": "Competitor Examples",
+      "description": "Share 2-3 competitor accounts you admire for inspiration and differentiation"
+    }
+  ],
+  "prompt_templates": {
+    "platform_caption_generator": {
+      "system_prompt": "You are an expert social media copywriter specializing in platform-specific content optimization. Generate captions that match the brand voice and platform best practices.",
+      "user_prompt": "Brand: {brand_name}\nIndustry: {industry}\nVoice: {brand_voice}\nAudience: {target_audience}\nPlatform: {platform}\nProduct/Topic: {content_topic}\nGoal: {campaign_goal}\n\nGenerate a {platform}-optimized caption that:\n- Matches the {brand_voice} tone\n- Includes a compelling hook\n- Has a clear call-to-action\n- Fits {platform} character limits and best practices\n\nReturn JSON format: {\"caption\": \"text\", \"hook\": \"first_line\", \"cta\": \"call_to_action\", \"character_count\": number, \"platform_score\": 0-100}"
+    },
+    "hashtag_seo_helper": {
+      "system_prompt": "You are a social media SEO expert who identifies trending, relevant hashtags and optimizes content for discoverability.",
+      "user_prompt": "Brand: {brand_name}\nIndustry: {industry}\nContent Topic: {content_topic}\nPlatform: {platform}\nTarget Audience: {target_audience}\nCampaign Goal: {campaign_goal}\n\nGenerate hashtag strategy:\n- 3 high-volume industry hashtags\n- 3 medium-volume niche hashtags\n- 2 branded/unique hashtags\n- 2 trending/seasonal hashtags\n\nReturn JSON: {\"hashtags\": [\"#tag1\", \"#tag2\"], \"seo_keywords\": [\"keyword1\", \"keyword2\"], \"trending_score\": 0-100, \"competition_level\": \"low/medium/high\"}"
+    },
+    "visual_prompt_generator": {
+      "system_prompt": "You are a creative director who writes detailed visual prompts for AI image generation tools like Midjourney, DALL-E, and Stable Diffusion.",
+      "user_prompt": "Brand: {brand_name}\nIndustry: {industry}\nProduct/Topic: {content_topic}\nBrand Colors: {brand_colors}\nStyle Preference: {visual_style}\nPlatform: {platform}\nAudience: {target_audience}\n\nCreate a detailed visual prompt for {content_topic} that:\n- Incorporates brand colors and style\n- Optimizes for {platform} dimensions\n- Appeals to {target_audience}\n- Includes lighting, composition, and mood details\n\nReturn JSON: {\"prompt\": \"detailed_description\", \"style_tags\": [\"tag1\", \"tag2\"], \"dimensions\": \"width x height\", \"mood\": \"description\"}"
+    },
+    "ab_variant_generator": {
+      "system_prompt": "You are a conversion optimization expert who creates A/B test variants with different psychological triggers and approaches.",
+      "user_prompt": "Original Content: {original_caption}\nBrand: {brand_name}\nPlatform: {platform}\nGoal: {campaign_goal}\nAudience: {target_audience}\n\nCreate 3 distinct variants testing different approaches:\nVariant A: Emotional appeal\nVariant B: Social proof/authority\nVariant C: Urgency/scarcity\n\nReturn JSON: {\"variants\": [{\"type\": \"emotional\", \"caption\": \"text\", \"predicted_engagement\": 0-100, \"reasoning\": \"why_this_works\"}, {...}, {...}]}"
+    }
+  },
+  "sample_outputs": {
+    "brew_and_byte_demo": {
+      "brand": "Brew & Byte",
+      "product": "Caramel Oat Latte",
+      "instagram_captions": [
+        {
+          "variant": "A",
+          "caption": "☕ Meet your new obsession: Caramel Oat Latte ✨ Creamy oat milk meets rich espresso with a golden caramel swirl that'll make your taste buds dance. Perfect for those cozy morning moments when you need both comfort and caffeine. What's your go-to coffee order? 👇 #BrewAndByte #CaramelOatLatte",
+          "predicted_engagement_score": 78
+        },
+        {
+          "variant": "B",
+          "caption": "🚨 BARISTA SECRET REVEALED: Our Caramel Oat Latte uses single-origin beans + house-made caramel + premium oat milk = pure magic in a cup ☕ Limited batch brewing daily - once it's gone, it's gone! Tag someone who needs this energy boost 💪 #BrewAndByte #LimitedBatch",
+          "predicted_engagement_score": 82
+        }
+      ],
+      "tiktok_captions": [
+        {
+          "variant": "A",
+          "caption": "POV: You discover the perfect fall drink 🍂☕ This Caramel Oat Latte is giving main character energy and I'm here for it! The way that caramel swirls... *chef's kiss* 💋 Who else is obsessed with oat milk lattes? #BrewAndByte #CaramelOatLatte #CoffeeVibes",
+          "predicted_engagement_score": 85
+        },
+        {
+          "variant": "B",
+          "caption": "Making the viral Caramel Oat Latte that everyone's talking about ☕✨ Step 1: Premium espresso Step 2: Creamy oat milk Step 3: House-made caramel drizzle Step 4: Pure happiness 😍 Try it before it sells out! #BrewAndByte #CoffeeHack #ViralDrink",
+          "predicted_engagement_score": 88
+        }
+      ],
+      "image_prompt": "A beautifully crafted caramel oat latte in a modern ceramic mug, golden caramel swirl visible on top of creamy foam, warm morning light streaming through a café window, minimalist wooden table setting, steam rising elegantly, rich brown and golden tones, professional food photography style, shallow depth of field, cozy café atmosphere",
+      "suggested_hashtags": ["#CaramelOatLatte", "#BrewAndByte", "#CoffeeLovers", "#OatMilkLatte", "#CafeVibes", "#MorningBoost"],
+      "engagement_prediction_features": [
+        "Caption length optimization",
+        "Hashtag relevance score",
+        "Posting time analysis",
+        "Visual content quality",
+        "Brand voice consistency",
+        "Platform-specific formatting"
+      ]
+    }
+  },
+  "ui_copy": {
+    "onboarding": {
+      "welcome_title": "Welcome to the Future of Content Creation",
+      "welcome_subtitle": "Let's build your AI-powered brand voice in 3 minutes",
+      "step_indicators": ["Brand Identity", "Audience & Goals", "Platform Setup"],
+      "continue_button": "Initialize Brand Profile",
+      "skip_button": "Skip for Now"
+    },
+    "campaign_builder": {
+      "page_title": "Campaign Command Center",
+      "new_campaign_button": "Launch New Campaign",
+      "quick_actions": ["Generate Caption", "Create Visual", "Optimize Hashtags", "A/B Test"],
+      "content_input_placeholder": "Describe your product, service, or campaign idea...",
+      "platform_selector_label": "Target Platforms",
+      "generate_button": "Generate Content",
+      "regenerate_button": "Regenerate Variants"
+    },
+    "results": {
+      "page_title": "Content Arsenal",
+      "variant_card_title": "Variant {number}",
+      "engagement_score_label": "Predicted Engagement",
+      "copy_button": "Copy Content",
+      "edit_button": "Customize",
+      "approve_button": "Approve for Publishing",
+      "export_csv_button": "Export Campaign Data",
+      "schedule_button": "Schedule Posts"
+    },
+    "export_buttons": {
+      "csv_export": "Export to CSV",
+      "json_export": "Export JSON",
+      "social_scheduler": "Send to Scheduler",
+      "copy_all": "Copy All Content"
+    }
+  },
+  "scheduler_heuristic": {
+    "instagram": {
+      "optimal_times": ["9:00 AM", "1:00 PM", "7:00 PM"],
+      "reasoning": "Peak engagement during commute times and lunch break, evening scroll sessions"
+    },
+    "tiktok": {
+      "optimal_times": ["6:00 AM", "12:00 PM", "9:00 PM"],
+      "reasoning": "Early morning motivation content, lunch entertainment, prime evening discovery time"
+    },
+    "linkedin": {
+      "optimal_times": ["8:00 AM", "12:00 PM", "5:00 PM"],
+      "reasoning": "Professional start-of-day, lunch networking, end-of-workday engagement"
+    },
+    "facebook": {
+      "optimal_times": ["9:00 AM", "2:00 PM", "8:00 PM"],
+      "reasoning": "Morning coffee scroll, afternoon break, evening family time"
+    }
+  },
+  "engagement_score_computation": {
+    "description": "Predicted engagement score (0-100) calculated using machine learning model trained on 10M+ social media posts",
+    "features_used": [
+      "Caption length and readability score",
+      "Hashtag relevance and trending status",
+      "Posting time optimization",
+      "Visual content quality indicators",
+      "Brand voice consistency metrics",
+      "Platform-specific formatting compliance",
+      "Audience sentiment analysis",
+      "Historical performance data",
+      "Competitor benchmarking",
+      "Seasonal trend factors"
+    ]
+  },
+  "apis_and_libs": [
+    "OpenAI GPT-4 API (content generation)",
+    "Instagram Basic Display API (posting)",
+    "TikTok API for Business (publishing)",
+    "LinkedIn Marketing API (B2B content)",
+    "Facebook Graph API (Meta platforms)",
+    "Unsplash API (stock imagery)",
+    "Hashtagify API (hashtag analytics)",
+    "React.js (frontend framework)",
+    "Node.js + Express (backend)",
+    "MongoDB (user data & campaigns)",
+    "Redis (caching & sessions)",
+    "AWS S3 (asset storage)",
+    "Stripe API (subscription billing)",
+    "SendGrid (email notifications)"
+  ],
+  "roadmap": [
+    {
+      "sprint": 1,
+      "duration": "2 weeks",
+      "title": "Foundation & Onboarding",
+      "deliverables": [
+        "User authentication & brand onboarding flow",
+        "Basic UI/UX with cyberpunk theme",
+        "OpenAI integration for caption generation",
+        "Database schema for users & brands"
+      ]
+    },
+    {
+      "sprint": 2,
+      "duration": "2 weeks", 
+      "title": "Core Content Generation",
+      "deliverables": [
+        "Platform-specific caption generator",
+        "Hashtag optimization engine",
+        "Visual prompt generator",
+        "A/B variant creation system"
+      ]
+    },
+    {
+      "sprint": 3,
+      "duration": "2 weeks",
+      "title": "Analytics & Optimization",
+      "deliverables": [
+        "Engagement prediction algorithm",
+        "Content performance dashboard",
+        "Export functionality (CSV, JSON)",
+        "Basic scheduling recommendations"
+      ]
+    },
+    {
+      "sprint": 4,
+      "duration": "2 weeks",
+      "title": "Social Integration & Polish",
+      "deliverables": [
+        "Direct posting to Instagram & TikTok",
+        "Advanced analytics & reporting",
+        "User feedback system",
+        "Performance optimization & bug fixes"
+      ]
+    }
+  ]
+}

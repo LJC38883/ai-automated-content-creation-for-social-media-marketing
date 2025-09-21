@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-dark text-white font-exo;
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply border border-cyber-cyan shadow-[0_0_10px_rgba(0,255,255,0.5)];
+  }
+  
+  .neon-text {
+    @apply text-cyber-cyan;
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .cyber-button {
+    @apply bg-gradient-to-r from-cyber-pink to-cyber-cyan text-cyber-dark font-bold py-3 px-6 rounded-lg transform transition-all duration-200 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,0,128,0.5)];
+  }
+  
+  .cyber-card {
+    @apply bg-cyber-darker border border-cyber-cyan/30 rounded-lg p-6 backdrop-blur-sm;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  }
+  
+  .glitch-text {
+    @apply relative;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    @apply absolute top-0 left-0 w-full h-full;
+  }
+  
+  .glitch-text::before {
+    @apply text-cyber-pink;
+    animation: glitch 0.3s ease-in-out infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  }
+  
+  .glitch-text::after {
+    @apply text-cyber-green;
+    animation: glitch 0.3s ease-in-out infinite reverse;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  }
+}
